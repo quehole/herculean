@@ -23,7 +23,16 @@ async function init(){
  const appForm=$("#public-application-form");if(appForm)appForm.addEventListener("submit",async e=>{e.preventDefault();const b=appForm.querySelector("button[type=submit]"),m=$("#application-submit-message"),d=new FormData(appForm);b.disabled=true;b.textContent="SUBMITTING...";m.textContent="";
  const p={applicant_name:String(d.get("applicant_name")||"").trim(),email:String(d.get("email")||"").trim(),in_game_name:String(d.get("in_game_name")||"").trim(),riot_id:String(d.get("riot_id")||"").trim()||null,role:String(d.get("role")||""),current_rank:String(d.get("current_rank")||"").trim()||null,peak_rank:String(d.get("peak_rank")||"").trim()||null,experience:String(d.get("experience")||"").trim()||null,availability:String(d.get("availability")||"").trim()||null,about:String(d.get("about")||"").trim()||null,status:"new"};
  const r=await db.from("applications").insert(p);b.disabled=false;b.textContent="SUBMIT APPLICATION ↗";if(r.error){m.textContent="Your application could not be submitted. Recruitment may have closed; please try again later."}else{appForm.reset();m.textContent="Application submitted. Thank you for your interest in Herculean."}});
- const panel=$(".contact-panel");if(panel){const links=[["GENERAL ENQUIRIES",s.public_email?'<a href="mailto:'+esc(s.public_email)+'">'+esc(s.public_email)+"</a>":"<strong>TO BE ANNOUNCED</strong>"],["DISCORD",url(s.discord_url)?'<a href="'+esc(url(s.discord_url))+'" target="_blank" rel="noopener">JOIN COMMUNITY ↗</a>':"<strong>TO BE ANNOUNCED</strong>"],["INSTAGRAM",url(s.instagram_url)?'<a href="'+esc(url(s.instagram_url))+'" target="_blank" rel="noopener">INSTAGRAM ↗</a>':"<strong>TO BE ANNOUNCED</strong>"],["YOUTUBE",url(s.youtube_url)?'<a href="'+esc(url(s.youtube_url))+'" target="_blank" rel="noopener">YOUTUBE ↗</a>':"<strong>TO BE ANNOUNCED</strong>"]];const existing=$$(".contact-panel__row",panel);links.forEach((x,i)=>{if(existing[i])existing[i].innerHTML="<span>"+x[0]+"</span>"+x[1]})}
+ const panel=$(".contact-panel");if(panel){
+ const items=[
+ ["GENERAL ENQUIRIES",s.public_email?'<a href="mailto:'+esc(s.public_email)+'">'+esc(s.public_email)+"</a>":"<strong>TO BE ANNOUNCED</strong>"],
+ ["DISCORD",url(s.discord_url)?'<a href="'+esc(url(s.discord_url))+'" target="_blank" rel="noopener noreferrer">JOIN COMMUNITY ↗</a>':"<strong>TO BE ANNOUNCED</strong>"],
+ ["INSTAGRAM",url(s.instagram_url)?'<a href="'+esc(url(s.instagram_url))+'" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>':"<strong>TO BE ANNOUNCED</strong>"],
+ ["X / TWITTER",url(s.x_url)?'<a href="'+esc(url(s.x_url))+'" target="_blank" rel="noopener noreferrer">X / TWITTER ↗</a>':"<strong>TO BE ANNOUNCED</strong>"],
+ ["YOUTUBE",url(s.youtube_url)?'<a href="'+esc(url(s.youtube_url))+'" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>':"<strong>TO BE ANNOUNCED</strong>"]
+ ];
+ panel.innerHTML='<span class="micro-label">CONTACT DIRECTORY</span>'+items.map(x=>'<div class="contact-panel__row"><span>'+x[0]+'</span>'+x[1]+'</div>').join("")+'<div class="contact-panel__row"><span>RECRUITMENT</span><a href="/join/">VIEW STATUS ↗</a></div>';
+}
 }
 init().catch(e=>console.warn("[HRC public data]",e));
 })();

@@ -138,8 +138,9 @@ create policy "HRC admins manage applications" on public.applications for all to
 
 grant select on public.admin_users to authenticated;
 grant select on public.players, public.matches, public.news, public.site_settings to anon, authenticated;
-grant insert on public.applications to anon, authenticated;
-grant select, insert, update, delete on public.players, public.matches, public.news, public.site_settings, public.applications to authenticated;
+grant insert (applicant_name, email, in_game_name, riot_id, role, current_rank, peak_rank, experience, availability, about, status) on public.applications to anon, authenticated;
+grant select, insert, update, delete on public.players, public.matches, public.news, public.site_settings to authenticated;
+grant select, update, delete on public.applications to authenticated;
 
 drop trigger if exists players_touch_updated_at on public.players;
 create trigger players_touch_updated_at before update on public.players for each row execute function public.set_updated_at();

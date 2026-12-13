@@ -34,3 +34,9 @@ Import this repository into Vercel and use the repository root as the project di
 - Styles: `assets/css/site.css`
 - Interactions: `assets/js/site.js`
 - Brand emblem: `assets/images/herculean-mark.svg`
+
+## Admin dashboard
+
+The private management area is available at `/admin/`. It manages the VALORANT roster, matches, news, recruitment applications, public recruitment state and contact links.
+
+Before using the dashboard, configure Supabase by following [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Run [supabase/schema.sql](supabase/schema.sql), allow-list your administrator Auth user in `admin_users`, and set the Supabase project URL plus anon/publishable key in `assets/js/config.js`. Never expose the service_role key.

@@ -1,4 +1,5 @@
 (function () {
+  document.documentElement.classList.add("has-js");
   const body = document.body;
   const toggle = document.querySelector("[data-menu-toggle]");
   const nav = document.querySelector("[data-nav]");
